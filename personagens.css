@@ -1,0 +1,211 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página neutro, cores específicas por personagem */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+    animation: bodyFade 1.5s ease forwards;
+}
+
+/* Animação fade-in do body */
+@keyframes bodyFade {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Fundo da página por personagem */
+body.alegria { background: linear-gradient(to bottom, #fff9c4, #fef3b9); }       /* amarelo */
+body.tristeza { background: linear-gradient(to bottom, #6495ed, #4169e1); }     /* azul */
+body.raiva { background: linear-gradient(to bottom, #ff4500, #b22222); }         /* vermelho */
+body.medo { background: linear-gradient(to bottom, #4b0082, #6a0dad); }          /* roxo escuro */
+body.nojinho { background: linear-gradient(to bottom, #32cd32, #228b22); }       /* verde */
+body.vergonha { background: linear-gradient(to bottom, #ffb6c1, #ffc0cb); }      /* rosa claro */
+body.tedio { background: linear-gradient(to bottom, #800080, #9370db); }         /* roxo */
+body.inveja { background: linear-gradient(to bottom, #00ffff, #00ced1); }        /* ciano */
+body.ansiedade { background: linear-gradient(to bottom, #ffa500, #ff8c00); }     /* laranja */
+
+/* Header */
+.header-alegria .logo {
+    width: 200px;
+    margin-bottom: 30px;
+    animation: logoPop 1s ease forwards;
+}
+@keyframes logoPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Bloco do personagem */
+.personagem-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.divPersonagem {
+    border-radius: 25px;
+    padding: 30px;
+    max-width: 400px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 1s ease forwards;
+}
+
+/* Fade + slide */
+@keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.divPersonagem:hover {
+    transform: scale(1.08) translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+/* Imagem do personagem */
+.divPersonagem img {
+    width: 250px;
+    margin-bottom: 20px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.divPersonagem img:hover {
+    transform: scale(1.15) rotate(-5deg);
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+}
+
+/* Título */
+.divPersonagem h1 {
+    font-size: 30px;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    animation: titlePop 0.8s ease forwards;
+}
+
+@keyframes titlePop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.divPersonagem p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Link de voltar */
+footer .voltar {
+    display: inline-block;
+    margin-top: 40px;
+    text-decoration: none;
+    color: #094fab;
+    font-weight: bold;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+footer .voltar:hover {
+    color: #3f7edb;
+    transform: translateX(-5px);
+}
+
+/* Responsividade */
+@media (max-width: 500px) {
+    .divPersonagem img { width: 180px; }
+    .divPersonagem h1 { font-size: 24px; }
+    .divPersonagem p { font-size: 14px; }
+}
+
+/* Partículas brilhantes */
+.divPersonagem::before,
+.divPersonagem::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #fff, rgba(255,255,255,0));
+    border-radius: 50%;
+    animation: sparkle 3s linear infinite;
+    pointer-events: none;
+}
+
+.divPersonagem::after {
+    width: 6px;
+    height: 6px;
+    animation-duration: 2s;
+    animation-delay: 1s;
+}
+
+@keyframes sparkle {
+    0% { transform: translate(0, 0) scale(0); opacity: 1; }
+    50% { transform: translate(calc(100px - 50px * var(--i)), calc(-100px + 50px * var(--i))) scale(1); opacity: 0.8; }
+    100% { transform: translate(0, 0) scale(0); opacity: 0; }
+}
+
+
+/* Reset e fonte */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; color:#333; text-align:center; padding:20px; animation:bodyFade 1.5s ease forwards; }
+@keyframes bodyFade { 0%{opacity:0; transform:translateY(20px);} 100%{opacity:1; transform:translateY(0);} }
+
+/* Fundo da página por personagem (mais claro) */
+body.alegria { background: linear-gradient(to bottom, #fffde7, #fff9e0); }
+body.tristeza { background: linear-gradient(to bottom, #e0f2ff, #cce7ff); }
+body.raiva { background: linear-gradient(to bottom, #ffe5e5, #ffd6d6); }
+body.medo { background: linear-gradient(to bottom, #f3e6ff, #e6d4ff); }
+body.nojinho { background: linear-gradient(to bottom, #e6ffe6, #d6ffd6); }
+body.vergonha { background: linear-gradient(to bottom, #ffe6f0, #ffd6e6); }
+body.tedio { background: linear-gradient(to bottom, #f0e6ff, #e0d4ff); }
+body.inveja { background: linear-gradient(to bottom, #e0ffff, #ccefff); }
+body.ansiedade { background: linear-gradient(to bottom, #fff5e6, #ffe6cc); }
+
+/* Header */
+.header-alegria .logo { width:200px; margin-bottom:30px; animation:logoPop 1s ease forwards; }
+@keyframes logoPop { 0%{transform:scale(0.5); opacity:0;} 100%{transform:scale(1); opacity:1;} }
+
+/* Bloco do personagem */
+.personagem-principal { display:flex; justify-content:center; align-items:center; flex-direction:column; }
+.divPersonagem { border-radius:25px; padding:30px; max-width:400px; box-shadow:0 8px 20px rgba(0,0,0,0.25); transition:transform 0.4s ease, box-shadow 0.4s ease; position:relative; overflow:hidden; animation:fadeSlideUp 1s ease forwards; }
+@keyframes fadeSlideUp {0%{opacity:0; transform:translateY(30px);} 100%{opacity:1; transform:translateY(0);}}
+.divPersonagem:hover { transform:scale(1.08) translateY(-5px); box-shadow:0 12px 28px rgba(0,0,0,0.35); }
+
+/* Gradiente do bloco do personagem (mais forte) */
+.divPersonagem.alegria { background: linear-gradient(to bottom, #fff9c4, #fef3b9); }
+.divPersonagem.tristeza { background: linear-gradient(to bottom, #6495ed, #4169e1); }
+.divPersonagem.raiva { background: linear-gradient(to bottom, #ff4500, #b22222); }
+.divPersonagem.medo { background: linear-gradient(to bottom, #4b0082, #6a0dad); }
+.divPersonagem.nojinho { background: linear-gradient(to bottom, #32cd32, #228b22); }
+.divPersonagem.vergonha { background: linear-gradient(to bottom, #ffb6c1, #ffc0cb); }
+.divPersonagem.tedio { background: linear-gradient(to bottom, #800080, #9370db); }
+.divPersonagem.inveja { background: linear-gradient(to bottom, #00ffff, #00ced1); }
+.divPersonagem.ansiedade { background: linear-gradient(to bottom, #ffa500, #ff8c00); }
+
+/* Imagem e animação */
+.divPersonagem img { width:250px; margin-bottom:20px; transition: transform 0.5s ease, filter 0.5s ease; }
+.divPersonagem img:hover { transform:scale(1.15) rotate(-5deg); filter:drop-shadow(0 0 20px rgba(255,255,255,0.8)); }
+
+.divPersonagem h1 { font-size:30px; color:#fff; margin-bottom:15px; text-shadow:2px 2px 6px rgba(0,0,0,0.3); animation:titlePop 0.8s ease forwards; }
+@keyframes titlePop {0%{transform:scale(0.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.divPersonagem p { font-size:16px; line-height:1.5; color:#333; }
+
+/* Link de voltar */
+footer .voltar { display:inline-block; margin-top:40px; text-decoration:none; color:#094fab; font-weight:bold; transition:color 0.3s ease, transform 0.3s ease; }
+footer .voltar:hover { color:#3f7edb; transform:translateX(-5px); }
+
+/* Responsividade */
+@media (max-width:500px) { .divPersonagem img{width:180px;} .divPersonagem h1{font-size:24px;} .divPersonagem p{font-size:14px;} }
+
+/* Partículas brilhantes */
+.divPersonagem::before, .divPersonagem::after { content:''; position:absolute; width:10px; height:10px; background:radial-gradient(circle,#fff,rgba(255,255,255,0)); border-radius:50%; animation:sparkle 3s linear infinite; pointer-events:none; }
+.divPersonagem::after { width:6px; height:6px; animation-duration:2s; animation-delay:1s; }
+@keyframes sparkle {0%{transform:translate(0,0) scale(0);opacity:1;}50%{transform:translate(calc(100px - 50px * var(--i)), calc(-100px + 50px * var(--i))) scale(1);opacity:0.8;}100%{transform:translate(0,0) scale(0);opacity:0;}}

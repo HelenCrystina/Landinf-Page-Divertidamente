@@ -1,0 +1,171 @@
+/* Reset básico */
+* {
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    background: linear-gradient(to bottom, #fdf6e3, #f5f5f5);
+
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f8ff;
+    color: #333;
+}
+
+/* Logo Divertidamente */
+.logo_divertidamente {
+    background-color: rgba(9, 79, 171, 0.45);
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.logo {
+    width: 200px;
+    transition: transform 0.4s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+/* Seção dos personagens */
+.personagens {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 210px;
+    margin-top: 200px;
+    flex-wrap: wrap;
+}
+
+/* Blocos dos personagens */
+.personagens div {
+    width: 400px;
+    height: 250px;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+}
+
+.personagens div:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Degradês dos blocos */
+.divAlegria {
+    background: linear-gradient(to bottom, rgba(197, 212, 31, 0.767), rgba(174, 188, 49, 0.363));
+}
+
+.divAnsiedade {
+    background: linear-gradient(to bottom, rgba(222, 130, 32, 0.767), rgba(236, 181, 53, 0.244));
+}
+
+.divInveja {
+    background: linear-gradient(to bottom, rgba(8, 137, 193, 0.7), rgba(23, 161, 207, 0.3));
+}
+
+.divMedo {
+    background: linear-gradient(to bottom, rgba(98, 69, 192, 0.7), rgba(107, 88, 194, 0.3));
+}
+
+.divNojinho {
+    background: linear-gradient(to bottom, rgba(14, 109, 39, 0.77), rgba(0, 120, 46, 0.32));
+}
+
+.divRaiva {
+    background: linear-gradient(to bottom, rgba(147, 21, 19, 0.97), rgba(90, 23, 11, 0.361));
+}
+
+.divTedio {
+    background: linear-gradient(to bottom, rgba(103, 75, 228, 0.97), rgba(106, 40, 204, 0.56));
+}
+
+.divTristesa {
+    background: linear-gradient(to bottom, rgba(38, 71, 160, 0.97), rgba(54, 91, 192, 0.56));
+}
+
+.divVergonha {
+    background: linear-gradient(to bottom, rgba(177, 10, 207, 0.97), rgba(159, 15, 172, 0.39));
+}
+
+/* Imagens dos personagens */
+.imagemAlegria, .imagemAnsiedade, .imagemInveja, .imagemMedo,
+.imagemNojinho, .imagemRaiva, .imagemTedio, .imagemTristesa, .imagemVergonha {
+    position: relative;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: transform 0.3s ease;
+}
+
+.imagemAlegria { width: 250px; }
+.imagemAnsiedade { width: 250px; }
+.imagemInveja { width: 250px; }
+.imagemMedo { width: 300px; }
+.imagemNojinho { width: 250px; }
+.imagemRaiva { width: 250px; }
+.imagemTedio { width: 230px; }
+.imagemTristesa { width: 300px; }
+.imagemVergonha { width: 165px; }
+
+.imagemAlegria:hover,
+.imagemAnsiedade:hover,
+.imagemInveja:hover,
+.imagemMedo:hover,
+.imagemNojinho:hover,
+.imagemRaiva:hover,
+.imagemTedio:hover,
+.imagemTristesa:hover,
+.imagemVergonha:hover {
+    transform: translateX(-50%) translateY(-10px) scale(1.3);
+}
+
+/* Textos */
+.personagens div h2 {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .personagens {
+        flex-direction: column;
+        gap: 50px;
+        align-items: center;
+        margin-top: 100px;
+    }
+
+    .personagens div {
+        width: 80%;
+        height: 200px;
+    }
+
+    .imagemAlegria, .imagemAnsiedade, .imagemInveja, .imagemMedo,
+    .imagemNojinho, .imagemRaiva, .imagemTedio, .imagemTristesa, .imagemVergonha {
+        bottom: 10px;
+    }
+
+    .imagemAlegria { width: 180px; }
+    .imagemAnsiedade { width: 180px; }
+    .imagemInveja { width: 100px; }
+    .imagemMedo { width: 220px; }
+    .imagemNojinho { width: 180px; }
+    .imagemRaiva { width: 150px; }
+    .imagemTedio { width: 150px; }
+    .imagemTristesa { width: 250px; }
+    .imagemVergonha { width: 150px; }
+}
